@@ -3,7 +3,8 @@
 * The [background behind Screendoor](https://github.com/CDH-Studio/screendoor/wiki/Background)
 * The [tech stack used](https://github.com/CDH-Studio/screendoor/wiki/Tech-Stack)
 
-Screendoor's code base can be split into three sections, each handled by a different team member. These sections are:
+Screendoor's technical documentation is separated into 4 sub-systems:
 * The Front-End and User Tools
 * The Natural Language Processing (NLP)
-* The Parsing and Cloud Deployment
+* The Parsing
+* Cloud Deployment on AWS
