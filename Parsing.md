@@ -28,17 +28,21 @@ Government job posters are uniform in overall appearance, but have very loose re
 * Detail Fields
 * Education, Experience, and Assets
 
-#### Identify similarities
+#### Identify subsections
 
 Some identified similarities was how each poster had a header containing all of the detail fields such as salary, reference number, etc. Under each header the types of qualifications such as essential and assets were specified in strictly formatted questions. These similarities can be used to split the string into smaller strings such as header, experience, educations, and assets. 
 
 #### Parsing Detail Fields
 
-Using Fuzzywuzzy, the python library that handles fuzzy logic, matching fields such as salary and reference number was very straightforward.
+Using Fuzzywuzzy, the python library that handles fuzzy logic, matching fields such as salary and reference number requires a conditional statement that checks if the ratio of similarity is higher than the set threshold which is 80% for detail fields.
 
 #### Parsing Education, Experience, and Assets
 
-Using Fuzzywuzzy, the python library that handles fuzzy logic, matching fields such as salary and reference number was very straightforward.
+Larger text blocks such as education, experience and assets varies significantly between posters, to the point that any general sentence-splitter function would not be enough to extract the requirements. To address this problem, regex rules were written to identify headers in the text block such as "EDUCATION" or "NOTE:". These headers were used to separate the text further into smaller text blocks that can be filtered out based on an array of ignored sections. Once the sections of relevant requirement are left, more regex laws are written to separate the sentences and these sentences are considered as requirements. Some sentences are definitions or extra information, and are cleaned out using another array of excluded sentences. Through trial and error, this parsing cycle has been improved based of the results of 100 job posters.
+
+#### Add data to position and return model to Django
+
+Once all the data is extracted from the poster, it can be added to a database model called Position and is returned to django to be saved once the user selects save.
 
 ### Sensitive Applications
 
