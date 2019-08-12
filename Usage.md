@@ -40,4 +40,8 @@ A star icon on the left side of each applicant row indicates whether a user has 
 
 On the right of each applicant row is a PDF icon. Clicking this icon will generate a PDF file containing information about the applicant, each question the applicant answered, whether they responded "yes" or "no" to the question, and any notes the user has added to each question.
 
+### Working with the applicant detail view
+
+
+
 [TO BE CONTINUED]
