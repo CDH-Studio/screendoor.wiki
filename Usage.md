@@ -12,7 +12,7 @@ After logging in for the first time, users will be greeted by a message instruct
 
 From there, users have an opportunity to review how the application has processed the job poster and make any required edits. Clicking the "EDIT" button on the top right of the position information allows a user to edit each field (e.g., Classification, Date closed), as well as add or remove specific education, experience, or asset requirements. Users will also be able to edit the position again after importing. When finished editing, click "Save" to go the ScreenDoor home page with your newly imported position.
 
-# Sharing job posters
+### Sharing job posters
 
 If multiple users are part of the same hiring process, a user can share access to the a job posting they have imported. To do so, go to the detailed view of the position by clicking the "VIEW" button, or clicking the position title. Then, click the "ADD USERS" button in order to open the add users dialogue. From there, a user will see an input field and a list of users with access to that position, starting with their own e-mail address. To add another registered ScreenDoor user, type the user's e-mail address into the field, then click "ADD USER." If the new user is not registered, or the user has not entered an e-mail address, an error will be displayed. If the new user is successfully added to the position, their e-mail address will appear on the list with a red "X" that, when clicked, will remove that new user from access to the position. A user cannot remove themselves from a position.
 
