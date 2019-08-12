@@ -7,5 +7,5 @@
    The Tech stack
 ## Front-End
 ## NLP
-##Parsing
-##Summary
+## Parsing
+## Summary
