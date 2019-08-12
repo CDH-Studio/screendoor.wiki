@@ -18,4 +18,10 @@ If multiple users are part of the same hiring process, a user can share access t
 
 ### Importing applications
 
+Once a user has access to a position - through uploading a job poster, or having a position shared with them - they can upload completed applications to be processed. From the positions list, or a specific position, click the "UPLOAD APPLICATIONS" button, then select one or more PDF files from your hard drive containing applications for this position. After a file has been selected, press the "UPLOAD" button to begin processing the applications. For large files, it may take several seconds to begin processing. 
+
+Once the file has been uploaded, a window will indicate that the applications are being processed. ScreenDoor will first calculate the total number of applicants, then display its progress in processing and analysing the applications. This process may take several minutes, depending on the number of applicants and the number of questions per applicant. Since ScreenDoor does this processing in the background, a user is safe to leave the page any time and come back to the finished task at their convenience.
+
+### Working with imported applications
+
 [TO BE CONTINUED]
