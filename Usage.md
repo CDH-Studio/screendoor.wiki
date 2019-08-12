@@ -42,6 +42,6 @@ On the right of each applicant row is a PDF icon. Clicking this icon will genera
 
 ### Working with the applicant detail view
 
-
+From the list of applicants in a position, clicking an applicant ID will take a user to the applicant detail view. The applicant detail view is comprised of three sections: 1) basic applicant information; 2) education qualifications; 3) questions, answers, and extracts. 
 
 [TO BE CONTINUED]
