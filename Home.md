@@ -1,4 +1,4 @@
-# Welcome to Screendooor's documentation. Here you can find:
+#### Welcome to Screendooor's documentation. Here you can find:
 * Information on the project's parent organization, [CDH-Studio](https://github.com/CDH-Studio/screendoor/wiki/CDH-Studio)
 * The background behind Screendoor
 * The tech stack used
