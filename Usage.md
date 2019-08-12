@@ -24,4 +24,13 @@ Once the file has been uploaded, a window will indicate that the applications ar
 
 ### Working with imported applications
 
+When ScreenDoor is processing applications from a PDF, a number of things are going on behind the scenes. First, the basic information about each application, including questions and responses, are parsed. Then, ScreenDoor's NLP algorithms produce relevant extracts from each applicant response, and attempts to ascertain whether candidates meet depth and recency requirements for specific questions. Additionally, ScreenDoor matches the questions applicants answer to the requirements listed on the job poster.
+
+After one or more applicants have been processed for a position, the position will display summary information with the number of applicants and the average (mean) tabulation of the applicants. This number is the average number of yes responses out of the number of questions per applicant, and is intended to give users an overview of the applicants' self-reported qualifications.
+
+From the position screen, the list of applicants can be found under the position information. If more than one applicant has been processed, applicants can be sorted by ID, classifications, streams to which they are applying, and tabulation (questions answered positively out of the number of questions). Click the heading corresponding to the sorting priority, and to reverse the sort (ascending or descending), click the heading again.
+
+A star icon on the left side of each applicant row indicates whether a user has added that applicant to their favourites list. A hollow star is a non-favourited applicant, while a filled-in star is favourited. To add or remove a user from the favourites list, click the star. Clicking the "FAVOURITES" button to the right of "FILTER" will filter the applicant list to include only applicants on a user's favourite list.
+
+
 [TO BE CONTINUED]
