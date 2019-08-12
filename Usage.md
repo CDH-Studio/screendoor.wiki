@@ -22,7 +22,7 @@ Once a user has access to a position - through uploading a job poster, or having
 
 Once the file has been uploaded, a window will indicate that the applications are being processed. ScreenDoor will first calculate the total number of applicants, then display its progress in processing and analysing the applications. This process may take several minutes, depending on the number of applicants and the number of questions per applicant. Since ScreenDoor does this processing in the background, a user is safe to leave the page any time and come back to the finished task at their convenience.
 
-### Working with the application list
+### Working with the applications list
 
 When ScreenDoor is processing applications from a PDF, a number of things are going on behind the scenes. First, the basic information about each application, including questions and responses, are parsed. Then, ScreenDoor's NLP algorithms produce relevant extracts from each applicant response, and attempts to ascertain whether candidates meet depth and recency requirements for specific questions. Additionally, ScreenDoor matches the questions applicants answer to the requirements listed on the job poster.
 
