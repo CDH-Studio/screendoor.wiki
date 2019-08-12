@@ -36,8 +36,8 @@ From the position screen, the list of applicants can be found under the position
 
 A star icon on the left side of each applicant row indicates whether a user has added that applicant to their favourites list. A hollow star is a non-favourited applicant, while a filled-in star is favourited. To add or remove a user from the favourites list, click the star. Clicking the "FAVOURITES" button to the right of "FILTER" will filter the applicant list to include only applicants on a user's favourite list.
 
-**Exporting Screening Evaluation Sheet PDF**
+**Exporting a Screening Evaluation Sheet PDF**
 
-
+On the right of each applicant row is a PDF icon. Clicking this icon will generate a PDF file containing information about the applicant, each question the applicant answered, whether they responded "yes" or "no" to the question, and any notes the user has added to each question.
 
 [TO BE CONTINUED]
