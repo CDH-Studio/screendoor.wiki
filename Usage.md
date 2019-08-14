@@ -36,6 +36,8 @@ Once the file has been uploaded, a window will indicate that the applications ar
 
 When ScreenDoor is processing applications from a PDF, a number of things are going on behind the scenes. First, the basic information about each application, including questions and responses, are parsed. Then, ScreenDoor's NLP algorithms produce relevant extracts from each applicant response, and attempts to ascertain whether candidates meet depth and recency requirements for specific questions. Additionally, ScreenDoor matches the questions applicants answer to the requirements listed on the job poster.
 
+![](https://user-images.githubusercontent.com/44000390/63026597-7aad2a80-be79-11e9-9a0f-0da3d9c78066.png)
+
 After one or more applicants have been processed for a position, the position will display summary information with the number of applicants and the average (mean) tabulation of the applicants. This number is the average number of yes responses out of the number of questions per applicant, and is intended to give users an overview of the applicants' self-reported qualifications.
 
 **Sorting applicants**
@@ -51,6 +53,8 @@ A star icon on the left side of each applicant row indicates whether a user has 
 On the right of each applicant row is a PDF icon. Clicking this icon will generate a PDF file containing information about the applicant, each question the applicant answered, whether they responded "yes" or "no" to the question, and any notes the user has added to each question.
 
 ### Working with the applicant detail view
+
+![](https://user-images.githubusercontent.com/44000390/63026663-97496280-be79-11e9-807d-c93278f4383c.png)
 
 From the list of applicants in a position, clicking an applicant ID will take a user to the applicant detail view. The applicant detail view is comprised of three sections: 1) basic applicant information; 2) education qualifications; 3) questions, answers, and extracts. Clicking on any of these sections will expand them and allow a user to view detailed information.
 
@@ -68,6 +72,8 @@ An un-expanded row in the questions section can contain up to four sections. The
 
 1) An icon indicating whether the applicant has answered yes or no to the question, and if they provided a complementary response. A "no" answer is indicated by a red "X". A "yes" answer with complementary response is indicated by two chat boxes. The chat boxes are hoverable, and will display NLP extracts from the applicant's complementary response. A "yes" answer without a complementary response is indicated by a green check-mark, which is not hoverable.
 
+![](https://user-images.githubusercontent.com/44000390/63026718-aaf4c900-be79-11e9-9c8a-d965f4a5672c.png)
+
 2) The job requirement to which the question corresponds, if applicable. Not all questions are directly linked to a job requirement. These purple "chips" can be hovered to display the full requirement.
 
 3) The question number and text. This text can be expanded by hovering.
@@ -75,5 +81,7 @@ An un-expanded row in the questions section can contain up to four sections. The
 4) Qualifier analysis, if applicable. If a question contains information specifying a depth or recency of experience that the candidate must meet, ScreenDoor's NLP analysis attempts to ascertain whether the applicant has met those qualifications based on the applicant's response. If ScreenDoor can detect that these time-related requirements have been met, a green circle with a white check-mark will be displayed. If the NLP analysis determines that the qualifications have not been met, a red circle with a white "X" will be displayed, while a grey circle with a question mark will be displayed if the qualification is undetermined. These icons can be hovered to display detailed information about the qualification. 
 
 Clicking anywhere on a question row will expand the row to display the applicant's complementary response (if applicable), and ScreenDoor's NLP extracts from that response. Hovering the mouse over an extract will highlight the corresponding source sentence from the applicant's complementary response. 
+
+![](https://user-images.githubusercontent.com/44000390/63026753-bba53f00-be79-11e9-9945-b8f56650c863.png)
 
 Expanding a question row also reveals an orange icon allowing a user to add notes to that question. Multiple users can add notes to the same question, and view each others' notes. Each note added will indicate the user who added the note, the note text, and the date and time the note was added. If a user adds a note while another user is active on the same applicant page, the latter will receive a notification asking them to refresh the page to view the updated content. Notes can also be added to questions to which the applicant has answered "no," or did not provide a complementary response. These notes will be present on the Screening Evaluation Sheet PDF generated upon a user clicking the red "PDF" icon at the top of the applicant page.
