@@ -46,11 +46,13 @@ Would be considered to have a recency qualifier of 6 months.
 
 One question was raised during ScreenDoor's development: rather than use a pre-trained model, not specifically designed for ScreenDoor's use case, why not train a new model? Barring that, why not explore spaCy's options for model retraining? There are several reasons why this avenue was not explored.
 
-Firstly, the corpus on which spaCy's model is trained (OntoNotes), contains nearly 1.5 million words total. To get close to the performance of SpaCy's model, a custom model would require a similar amount of data. Accessing a comparable amount of data in the nearly four-month time-frame of the project was not feasible.
+Firstly, the corpus on which spaCy's model is trained (OntoNotes), contains nearly 1.5 million words total. To get close to the performance of SpaCy's model, a custom model would require a similar amount of data. Amassing a comparable amount of annotated data in the nearly four-month time-frame of the project was not feasible.
 
-Secondly, an NLP model works on the level of sentences, and the information it outputs is the structural/semantic information of that sentence. To train a model would involve generating sentences, along with the breakdown of each word, in terms of its part of speech, lemma, relation to other words in the sentence, whether it belongs to a named entity, etc.
+Secondly, an NLP model works on the level of sentences, and the information it outputs is the structural/semantic information of that sentence. To fully train a complete model would involve generating hundreds of test sentences, along with the breakdown of each word, in terms of its part of speech, lemma, relation to other words in the sentence, whether it belongs to a named entity, etc.
 
 Both of these issues meant that training a model was not feasible for a small-scope NLP program such as ScreenDoor. Additionally, adding new training values to the model was not feasible for the same reasons. 
+
+Note: spaCy's model retraining _does_ allow for specific aspects of the analysis to be retrained. For example, retraining the named entity recognition would only require annotation of the named entities within a sentence. However, this does not solve the issue of effective retraining requiring hundreds of test cases. The volume required was the main inhibitor for our team.
 
 ## The alternative
 
