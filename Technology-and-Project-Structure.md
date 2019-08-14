@@ -10,7 +10,7 @@ ScreenDoor pages are directly rendered using Django views and HTML templates. Ad
 
 The [Materialize](https://materializecss.com/) CSS framework is used for a CSS base with additional styling built atop.
 
-The majority of dependencies relate to parsing data from PDF files and NLP. Other dependencies include `python-magic` for file-type validation, `cryptography` for account validation token generation, `celery` for asynchronous and scheduled task execution, `gunicorn` for WSGI HTTP serving, and `nginx` for reverse-proxying and static file delivery.
+The majority of dependencies relate to parsing data from PDF files and NLP. This project makes extensive use of `spaCy`, a powerful Python NLP library. Other dependencies include `python-magic` for file-type validation, `cryptography` for account validation token generation, `celery` for asynchronous and scheduled task execution, `gunicorn` for WSGI HTTP serving, and `nginx` for reverse-proxying and static file delivery.
 
 # Project Structure
 
