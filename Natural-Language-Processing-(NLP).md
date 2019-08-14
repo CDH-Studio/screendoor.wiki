@@ -5,7 +5,8 @@ ScreenDoor's NLP uses SpaCy, an open source Python library that allows for easil
 SpaCy comes pre-packaged with three trained English models, all trained on the OntoNotes corpus, containing roughly 1.5 million words total. These models differ in their size; the small model is 10MB, the medium model is 91MB, and the large is 788MB. While using larger models increases the accuracy of all facets of its analysis, it also comes with a significant performance hit. For the relatively simple use-case of ScreenDoor, the small model was sufficient, and adding additional performance costs was not desirable.
 
 # What does ScreenDoor use NLP for?
-ScreenDoor uses NLP to generate its "extracts", small snippets of relevant data extracted from a larger question. These extracts are intended to remove the noise of an applicant's answer; returning only the pieces of information managers search questions for. The end goal of the NLP is thus to both exclude as much noise as possible as well as being as accurate to an answer as possible, to the point of a user being able to ignore the source answer and only use the extracts to determine an applicant's experience.
+
+ScreenDoor uses NLP to generate its "extracts", snippets of relevant data extracted from longer text. These extracts are intended to filter the "noise" of an applicant's answer, returning the most relevant pieces of information as concerns an applicant's qualifications. The goal is to allow a user to depend as much as possible on extracts when evaluating a candidate's responses.
 
 ## When extracts
 The first type of extract defined is a "when" extract, defined as either a specific time or specific time-frame, where an applicant themselves accomplished a task, worked a position, acquired a skill, or other equivalent experience. This extract is split into two parts: the date(range) identification, and the context construction. For example:
