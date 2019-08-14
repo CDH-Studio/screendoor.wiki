@@ -44,7 +44,7 @@ Larger text blocks such as education, experience and assets varies significantly
 
 Once all the data is extracted from the poster, it can be added to a database model called Position and is returned to django to be saved once the user selects save.
 
-# PARSING AND REDACTING SENSITIVE APPLICATIONS
+# REDACTING SENSITIVE APPLICATIONS
 
 Due to the time constraints for developing Screendoor, a request for testing data such as applications would raise concerns about personal data usage and would result in many wasted cycles waiting for date. Instead, Screendoor has used redacted data that has been produced by a redacting script that reads in sensitive data on premises. This data is then considered safe to use for testing purpose.
 
@@ -66,13 +66,25 @@ Since Tabula does not keep track of headers or any text not part of a table, Tik
 
 ## Identify Resume
 
-Certain tables such as resumes must be removed as they contain private details. By searching the raw text for every applicant for the resume header, the first 3-5 words of the resume can be found and stored in an array. This is so that during data extraction if a cell starts with the same 3-5 words, it is identified as a Resume and ignored.
+Certain tables such as resumes must be removed as they contain private details. By searching the raw text for every applicant for the resume header, the first 3-5 words of the resume can be found and stored in an array. This is so that during data extraction if a cell starts with the same 3-5 words, it is identified as a Resume and removed.
 
 ## Identify Complementary Answers
 
 The problem with with Tabula library is that several newlines in a row are concatenated to a single newline. To overcome this issue, the complementary answers in the raw text are extracted with their original newlines. When these answers are identified during data extraction, the original text is subbed in with the newlines replaced by a special character string. This is so that the parsing script can identify the original document newlines from any that are inserted or removed by external libraries.
 
-## 
+## Merge Split Tables
 
-# REDACTED APPLICATIONS
+Some tables in the original PDF are split across tables but are recognized as separate tables by Tabula. These tables are identified and merged by taking advantage of the rigid formatting found in government application formats. For example, a question is always followed by an answer and so if there is no answer after a question, an assumption that this is a case of a split table can be made.
+
+##  Redact Fields
+
+If a private field such as Address is detected, the value is deleted and instead replaced with the value "REDACTED".
+
+##  Render Tables into HTML
+
+The redacted tables are converted into HTML using Weasyprint and rendered using CSS to make the tables parse friendly. The pages are collected into a document and written into a final redacted document that is placed in the proper directory within the redacted folder.
+
+# PARSING APPLICATIONS
+
+
 
