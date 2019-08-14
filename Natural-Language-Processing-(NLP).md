@@ -54,7 +54,7 @@ Both of these issues meant that training a model was not feasible for a small-sc
 
 ## The alternative
 
-The reason SpaCy was chosen as the NLP engine for the project was its ease of extensability. The major component of this extensability used for the project was its Entity Ruler, which allowed for modifications of the pipeline. The standard SpaCy pipeline is as follows:
+SpaCy was chosen as the NLP engine for ScreenDoor due primarily to its ease of extensibility. The major source of this extensibility used for the project was spaCy Entity Ruler, which allowed for modifications of the "pipeline." The standard spaCy pipeline can be visualized in the following way:
 
 ![SpaCy's pipeline](https://d33wubrfki0l68.cloudfront.net/16b2ccafeefd6d547171afa23f9ac62f159e353d/48b91/pipeline-7a14d4edd18f3edfee8f34393bff2992.svg)
 
