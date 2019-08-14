@@ -58,7 +58,7 @@ SpaCy was chosen as the NLP engine for ScreenDoor due primarily to its ease of e
 
 ![SpaCy's pipeline](https://d33wubrfki0l68.cloudfront.net/16b2ccafeefd6d547171afa23f9ac62f159e353d/48b91/pipeline-7a14d4edd18f3edfee8f34393bff2992.svg)
 
-SpaCy supports the creation and modification of new pipeline objects that can add or modify attributes on the end result. Most importantly, these pipelines can be added anywhere in the process, and given any number of priority. Moreover, pipeline components later in the pipe can freely use information from the earlier components to build their information. This allows for the creation of an entity ruler, running after the part of speech tagger and the named entity recognizer, to use the parts of speech and generated entities to create new entities, which SpaCy respects over those it already created. For example:
+SpaCy supports the creation and modification of new pipeline objects that can add or modify attributes on the end result. Most importantly, these pipelines can be added anywhere in the process, and given any priority. Moreover, pipeline components later in the pipe can freely use information from the earlier components to build their information. This allows for the creation of an entity ruler, running after the part of speech tagger and the named entity recognizer, to use the parts of speech and generated entities to create new entities, which spaCy respects over those it already created. For example:
 
 ```
 {'label': 'DATE RANGE', 'pattern': [
@@ -69,9 +69,10 @@ SpaCy supports the creation and modification of new pipeline objects that can ad
 ]}
 ```
 
-This object creates a new named entity with the label DATE RANGE, defined as an optional term 'between', followed by any number of Dates, the word and, and any number of Dates. Using this as an example, the string 'Between October 2015 and July 2019', which normally gets identified as two entities (October 2015, July 2019) would instead return a single 'date range' entity: 'between October 2015 and July 2019'. Any further pipeline components using any named entities would respect this new 'date range', as though it were always there.
+The object above creates a new named entity with the label DATE RANGE, defined as an optional term 'between', followed by any number of Dates, the word and, and any number of Dates. Using this as an example, the string 'Between October 2015 and July 2019', which normally gets identified as two entities (October 2015, July 2019) would instead return a single 'date range' entity: 'between October 2015 and July 2019'. Any further pipeline components using any named entities would respect this new 'date range', as though it were always there.
 
 ### Why the entity ruler is needed
+
 The entity ruler allows for the date identification to properly function. This is for two reasons, both of them incredibly important. Firstly, it allows for fixing of any faulty date formats that SpaCy does not recognize. Dates such as `Apr. 2015 ~ Feb. 2019` (the ~ character has no grammatical meaning in English), `since 2011' (to be interpreted as '2011 to present'), and `09/2015-10/2016` (meant as 'September 2015 to October 2015') are just a few examples of the problematic date entities that SpaCy did not catch by default.
 
 Secondly, it allows for durations (as mentioned in the above section), to be identified as single entities rather than distinct entities. This is crucial to both the understanding of the extracts (as an applicant writing, say 2011-2015, intends for that to be interpreted as a single _duration_ rather than two _bounds_), as well as determining the efficacy qualifier logic, which attempts to determine how much experience an applicant has in total. While durations can be determined and added/subtracted from each other, individual dates do not give that information.
