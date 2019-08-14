@@ -42,6 +42,26 @@ On the right of each applicant row is a PDF icon. Clicking this icon will genera
 
 ### Working with the applicant detail view
 
-From the list of applicants in a position, clicking an applicant ID will take a user to the applicant detail view. The applicant detail view is comprised of three sections: 1) basic applicant information; 2) education qualifications; 3) questions, answers, and extracts. 
+From the list of applicants in a position, clicking an applicant ID will take a user to the applicant detail view. The applicant detail view is comprised of three sections: 1) basic applicant information; 2) education qualifications; 3) questions, answers, and extracts. Clicking on any of these sections will expand them and allow a user to view detailed information.
+
+**General Applicant Information**
+
+The general applicant information header, indicated by a "person" icon, provides basic information about the applicant, including citizenship, classification (if any), streams applied to (if any), and language-related information. 
+
+**Applicant Education**
+
+The education section in the applicant view provides an itemization of the applicant's education credentials. Hovering the mouse over an education header will expand the degree, institution, and area of study information. Clicking on an education header will expand this information and provide specialization, program length, years completed, and graduation date information.
+
+**Questions and Responses**
+
+An un-expanded row in the questions section can contain up to four sections. They are, from left to right: 
+
+1) an icon indicating whether the applicant has answered yes or no to the question, and if they provided a complementary response. A "no" answer is indicated by a red "X". A "yes" answer with complementary response is indicated by two chat boxes. The chat boxes are hoverable, and will display NLP extracts from the applicant's complementary response. A "yes" answer without a complementary response is indicated by a green check-mark, which is not hoverable.
+
+2) The job requirement to which the question corresponds, if applicable. Not all questions are directly linked to a job requirement. These purple "chips" can be hovered to display the full requirement.
+
+3) The question number and text. This text can be expanded by hovering.
+
+4) Qualifier analysis, if applicable. If a question contains information specifying a depth or recency of experience that the candidate must meet, ScreenDoor's NLP analysis attempts to ascertain whether the applicant has met those qualifications based on the applicant's response. If ScreenDoor can detect that these time-related requirements have been met, a green circle with a white check-mark will be displayed. If the NLP analysis determines that the qualifications have not been met, a red circle with a white "X" will be displayed, while a grey circle with a question mark will be displayed if the qualification is undetermined. These icons can be hovered to display detailed information about the qualification. 
 
 [TO BE CONTINUED]
