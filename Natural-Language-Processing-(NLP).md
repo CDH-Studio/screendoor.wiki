@@ -44,15 +44,16 @@ Would be considered to have a recency qualifier of 6 months.
 
 # Why not use a custom model?
 
-One question was raised more than once during ScreenDoor's development: rather than use a pre-trained model, not specifically designed for ScreenDoor's use case, why not train a new model? Barring that, why not explore spaCy's options for model retraining? There are several reasons why this avenue was not explored.
+One question was raised during ScreenDoor's development: rather than use a pre-trained model, not specifically designed for ScreenDoor's use case, why not train a new model? Barring that, why not explore spaCy's options for model retraining? There are several reasons why this avenue was not explored.
 
-Firstly, the corpus spaCy's model is trained on (OntoNotes), contains nearly 1.5 million words total. To get nearly the performance of SpaCy's model, a custom model would need to have a similar amount of data. Creating a comparable data source in the timeframe allotted to the project was not feasible.
+Firstly, the corpus on which spaCy's model is trained (OntoNotes), contains nearly 1.5 million words total. To get close to the performance of SpaCy's model, a custom model would require a similar amount of data. Accessing a comparable amount of data in the nearly four-month time-frame of the project was not feasible.
 
-Secondly, a NLP model works on the level of sentences, and the information it outputs is the structural/semantic information of that sentence. To train a model would involve generating sentences, along with the breakdown of each word, in terms of its part of speech, lemma, relation to other words in the sentence, whether it belongs to a named entity...
+Secondly, an NLP model works on the level of sentences, and the information it outputs is the structural/semantic information of that sentence. To train a model would involve generating sentences, along with the breakdown of each word, in terms of its part of speech, lemma, relation to other words in the sentence, whether it belongs to a named entity, etc.
 
-Both of these issues meant that "training a model", as one normally expects, is not feasible for a small-scope NLP program such as ScreenDoor. Additionally, adding new training values to the model was not feasible for the same reasons. 
+Both of these issues meant that training a model was not feasible for a small-scope NLP program such as ScreenDoor. Additionally, adding new training values to the model was not feasible for the same reasons. 
 
 ## The alternative
+
 The reason SpaCy was chosen as the NLP engine for the project was its ease of extensability. The major component of this extensability used for the project was its Entity Ruler, which allowed for modifications of the pipeline. The standard SpaCy pipeline is as follows:
 
 ![SpaCy's pipeline](https://d33wubrfki0l68.cloudfront.net/16b2ccafeefd6d547171afa23f9ac62f159e353d/48b91/pipeline-7a14d4edd18f3edfee8f34393bff2992.svg)
