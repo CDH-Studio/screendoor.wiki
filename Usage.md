@@ -56,7 +56,7 @@ The education section in the applicant view provides an itemization of the appli
 
 An un-expanded row in the questions section can contain up to four sections. They are, from left to right: 
 
-1) an icon indicating whether the applicant has answered yes or no to the question, and if they provided a complementary response. A "no" answer is indicated by a red "X". A "yes" answer with complementary response is indicated by two chat boxes. The chat boxes are hoverable, and will display NLP extracts from the applicant's complementary response. A "yes" answer without a complementary response is indicated by a green check-mark, which is not hoverable.
+1) An icon indicating whether the applicant has answered yes or no to the question, and if they provided a complementary response. A "no" answer is indicated by a red "X". A "yes" answer with complementary response is indicated by two chat boxes. The chat boxes are hoverable, and will display NLP extracts from the applicant's complementary response. A "yes" answer without a complementary response is indicated by a green check-mark, which is not hoverable.
 
 2) The job requirement to which the question corresponds, if applicable. Not all questions are directly linked to a job requirement. These purple "chips" can be hovered to display the full requirement.
 
@@ -64,4 +64,6 @@ An un-expanded row in the questions section can contain up to four sections. The
 
 4) Qualifier analysis, if applicable. If a question contains information specifying a depth or recency of experience that the candidate must meet, ScreenDoor's NLP analysis attempts to ascertain whether the applicant has met those qualifications based on the applicant's response. If ScreenDoor can detect that these time-related requirements have been met, a green circle with a white check-mark will be displayed. If the NLP analysis determines that the qualifications have not been met, a red circle with a white "X" will be displayed, while a grey circle with a question mark will be displayed if the qualification is undetermined. These icons can be hovered to display detailed information about the qualification. 
 
-[TO BE CONTINUED]
+Clicking anywhere on a question row will expand the row to display the applicant's complementary response (if applicable), and ScreenDoor's NLP extracts from that response. Hovering the mouse over an extract will highlight the corresponding source sentence from the applicant's complementary response. 
+
+Expanding a question row also reveals an orange icon allowing a user to add notes to that question. Multiple users can add notes to the same question, and view each others' notes. Each note added will indicate the user who added the note, the note text, and the date and time the note was added. If a user adds a note while another user is active on the same applicant page, the latter will receive a notification asking them to refresh the page to view the updated content. Notes can also be added to questions to which the applicant has answered "no," or did not provide a complementary response. These notes will be present on the Screening Evaluation Sheet PDF generated upon a user clicking the red "PDF" icon at the top of the applicant page. 
