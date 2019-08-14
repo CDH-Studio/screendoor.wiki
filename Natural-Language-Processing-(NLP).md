@@ -1,6 +1,6 @@
 # How does ScreenDoor's NLP work?
 
-ScreenDoor's NLP uses spaCy, an open source Python library that allows for easily modifiable and extensible NLP programs. This was the reasoning to use spaCy over alternative NLP frameworks. While NLTK is well-established, its intended users are people already familiar with the linguistic concepts. StanfordNLP, while the best performing in terms of the test answers provided to it, was the most obtuse of the three, and it was not realistic to use in our environment.
+ScreenDoor's NLP uses spaCy, an open source Python library that allows for easily modifiable and extensible NLP programs. This was the reasoning behind using spaCy over alternative NLP frameworks. While NLTK is well-established, its intended users are people already familiar with the linguistic concepts. StanfordNLP, while the best performing in terms of the test answers provided to it, was the most obtuse of the three, and it was not realistic to use in our environment.
 
 spaCy comes pre-packaged with three trained English models, all trained on the OntoNotes corpus, containing roughly 1.5 million words total. These models differ in their size; the small model is 10MB, the medium model is 91MB, and the large is 788MB. While using larger models increases the accuracy of all facets of its analysis, it also comes with a significant performance hit. For the relatively simple use-case of ScreenDoor, the small model was sufficient, and adding additional performance costs was not desirable.
 
@@ -32,7 +32,7 @@ A significance date qualifier checks for a duration of experience that meets or 
 
 `Do you have over 3 years of experience screening applicants with ScreenDoor?`
 
-Would be considered to have a significance qualifier a significance qualifier of 3 years.
+Would be considered to have a significance qualifier of 3 years.
 
 ### Recency
 
