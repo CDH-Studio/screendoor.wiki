@@ -73,15 +73,16 @@ The object above creates a new named entity with the label DATE RANGE, defined a
 
 ### Why the entity ruler is needed
 
-The entity ruler allows for the date identification to properly function. This is for two reasons, both of them incredibly important. Firstly, it allows for fixing of any faulty date formats that SpaCy does not recognize. Dates such as `Apr. 2015 ~ Feb. 2019` (the ~ character has no grammatical meaning in English), `since 2011' (to be interpreted as '2011 to present'), and `09/2015-10/2016` (meant as 'September 2015 to October 2015') are just a few examples of the problematic date entities that SpaCy did not catch by default.
+The entity ruler allows for the date identification to function according to ScreenDoor's needs. This is for two reasons, both of them important. Firstly, it allows for fixing of any faulty date formats that spaCy does not recognize "out of the box." Dates such as `Apr. 2015 ~ Feb. 2019` (the ~ (tilde) character has no grammatical meaning in English), `since 2011' (to be interpreted as '2011 to present'), and `09/2015-10/2016` (meant as 'September 2015 to October 2015') are just a few examples of the problematic date entities that spaCy does not catch by default.
 
-Secondly, it allows for durations (as mentioned in the above section), to be identified as single entities rather than distinct entities. This is crucial to both the understanding of the extracts (as an applicant writing, say 2011-2015, intends for that to be interpreted as a single _duration_ rather than two _bounds_), as well as determining the efficacy qualifier logic, which attempts to determine how much experience an applicant has in total. While durations can be determined and added/subtracted from each other, individual dates do not give that information.
+Secondly, it allows for durations (as mentioned in the above section), to be identified as single entities rather than two distinct entities. This is crucial to both the understanding of the extracts (as an applicant writing, say 2011-2015, intends for that to be interpreted as a single _duration_ rather than two _bounds_), as well as determining the efficacy qualifier logic, which attempts to determine how much experience an applicant has in total. While durations can be determined and added/subtracted from each other, individual dates do not give that information.
 
 # Specific pitfalls
-NLP is a difficult process to build around, due to both to the complexity of the model and the variance in the data. Due to the nature of English and how SpaCy handles certain situations, there are several considerations that needed to be made for specific situations or issues.
 
+NLP is a difficult process to build around, due to both to the complexity of the model and the variance in the data. Due to the nature of English and how spaCy handles certain situations, there are several considerations that needed to be made for specific situations or issues.
 
 ## Newlines and lists
+
 As previously mentioned, SpaCy works on the level of _sentences_. While it works well with sentences, it also means that it has difficulty handling things that are not sentences. Consider the following:
 
 ```
@@ -106,11 +107,12 @@ The important nuance here is that _new lines are not sentence terminators_. The 
 ...
 ```
 
-Such that each bullet pointed list element would be interpreted as a single sentence/unit. This means that, in order for the NLP to function properly, the answer must first be parsed of all its newline characters, and replaced with the punctuation characters needed for the answer to be intrepreted by the NLP model as it was intended to be read by human eyes.
+Such that each bullet pointed list element would be interpreted as a single sentence/unit. This means that, in order for the NLP to function properly, the answer must first be stripped of all its newline characters, and replaced with the punctuation characters needed for the answer to be interpreted by the NLP model as it was intended to be read by human eyes.
 
-Note: new line characters are not preserved, as occasionally the NLP model gets tripped up with the presence of white space at the start/end of sentences. While this caused some issues with making links between the nlp extracts and where they originated in the original text, it was needed for the NLP system to become functional.
+Note: new line characters are not preserved in extracts, as occasionally the NLP model gets tripped up with the presence of white space at the start/end of sentences. While this caused some issues with making links between the NLP extracts and where they originated in the original text, it was needed for the NLP system to become functional.
 
 ## Date ambiguity
+
 Consider the following dates:
 
 ```
@@ -119,15 +121,15 @@ Between 2013-2015
 Between July 2013 - July 2015
 ```
 
-At first, it seems that these dates provide the same information: a range of 2 years. However, there are important differences to be made between these dates. The first date, '2 years', is inadmissible due to not being able to veritably determine when those two years happened. For recency qualifiers, the statement '2 years' is meaningless. For significance qualifiers, if an applicant peppers their statement with dates such as '2 years', '5 years', etc., it is then impossible to determine the exact number of years that applicant possesses. Would it be 7 years, or would it be anywhere from 5 to 7 years, depending on when those experiences might overlap? If so, how does those dates relate to dates that can be quantified?
+At first, it seems that these dates provide the same information: a range of 2 years. However, there are important differences to be made between these dates. The first date, '2 years', is inadmissible due to not being able to veritably determine when those two years happened. For recency qualifiers, the statement '2 years' is meaningless. For significance qualifiers, if an applicant peppers their statement with dates such as '2 years', '5 years', etc., it is then impossible to determine the exact number of years that applicant possesses. Would it be seven years, or would it be anywhere from five to seven years, depending on when those experiences might overlap? If so, how does those dates relate to dates that can be quantified?
 
-Dates following the style of `2013-2015` have a similar inherent issue in that they are ambiguous. At first, it seems apparent that this date means two years. However, it is possible that this applicant is referring to `December 2013-January 2015`, which would actually be a period of just over _1_ year. It could also refer to 'January 2013 - December 2015', which would actually be a period of just under _3_ years. What would be the correct interpretation, if any?
+Dates following the style of `2013-2015` have a similar inherent issue in that they are ambiguous. At first, it seems apparent that this date means two years. However, it is possible that this applicant is referring to `December 2013-January 2015`, which would actually be a period of just over _one_ year. It could also refer to 'January 2013 - December 2015', which would actually be a period of just under _three_ years. What would be the correct interpretation, if any?
 
-Currently, ScreenDoor tosses out any `2 years` styled dates, in which they can not be linked to any specific date of the year. Dates that only mention years are taken as they are logically parsed (in the above example, 2 years), despite the ambiguity that can arise. Testing has shown only a handful of cases where this line causes false negatives, but custom logic would need to be appended to the qualifier logic if it becomes more common.
+Currently, ScreenDoor tosses out any `2 years` styled dates, which cannot be linked to any specific date months. Dates that only mention years are taken as they are logically parsed (in the above example, 2 years), despite the ambiguity that can arise. Testing has shown only a handful of cases where this line causes false negatives, but custom logic would need to be appended to the qualifier logic if it becomes more common.
 
 ## Subject identification
 
-Consider the following two-when extracts, and the following two how-extracts:
+Consider the following four extracts - two "when," and two "how":
 
 ```
 In 2010, I started using ScreenDoor after it was adopted by my company.
@@ -136,9 +138,9 @@ I used ScreenDoor for screening applicants.
 My team used ScreenDoor for screening applicants.
 ```
 
-Recall that the goal of the NLP processing is to only return the information that a manager would be looking for in an answer. The criteria that comprises that information is restricted to only information that can be veritably linked to actions/experiences to the _applicant themselves_. In other words, somebody stating `my team did this` would not be permissible, as it is not clear whether the team includes the applicant or not. Similarly, stating `my company did this` is not direct enough, despite the applicant most likely being a part of that statement, and intending it to interpreted as such.
+Recall that the goal of the NLP processing is to only return the information that a manager would be looking for in an answer. The criteria that comprises that information is restricted to only information that can be veritably linked to actions/experiences to the _applicant_. In other words, somebody stating `my team did this` would not be permissible, as it is not clear what role the applicant played. Similarly, stating `my company did this` is not direct enough, despite the applicant most likely being a part of that statement, and intending it to be interpreted as such.
 
-This is the root cause for the subject identification functions, which attempt to filter out any cases of subjects that do not refer to the applicant themselves. While on the surface, this is a benign process (use NLP to identify the subject of the sentence, determine if it meets specific criteria), this introduces a large issue that could not easily be solved with ScreenDoor's simple NLP setup. Consider the following:
+This is the root cause for the subject identification functions, which attempt to filter out any cases of subjects that do not refer to the applicant themselves. While on the surface, this is a benign process (use NLP to identify the subject of the sentence, determine if it meets specific criteria), this introduces a large issue that could not easily be solved with ScreenDoor's relatively simple NLP setup. Consider the following:
 
 ```
 2013-2015:
