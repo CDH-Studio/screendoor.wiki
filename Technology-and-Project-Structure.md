@@ -1,10 +1,10 @@
 # Technology
 
-Frontend: JavaScript, HTML5, CSS3
-Backend: Django
-Database: Postgres
-Deployment: Docker
-Server: Gunicorn, Nginx
+* Frontend: JavaScript, HTML, CSS
+* Backend: Django + Celery + RabbitMQ
+* Database: Postgres
+* Deployment: Docker
+* Server: Gunicorn, Nginx
 
 # Project Structure
 
