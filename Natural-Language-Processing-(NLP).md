@@ -1,8 +1,8 @@
 # How does ScreenDoor's NLP work?
 
-ScreenDoor's NLP uses SpaCy, an open source Python library that allows for easily modifiable and extensible NLP programs. This was the reasoning to use SpaCy over alternative NLP frameworks. While NLTK is well-established, its intended users are people already familiar with the linguistic concepts. StanfordNLP, while the best performing in terms of the test answers provided to it, was the most obtuse of the three, and it was not realistic to use in our environment.
+ScreenDoor's NLP uses spaCy, an open source Python library that allows for easily modifiable and extensible NLP programs. This was the reasoning to use spaCy over alternative NLP frameworks. While NLTK is well-established, its intended users are people already familiar with the linguistic concepts. StanfordNLP, while the best performing in terms of the test answers provided to it, was the most obtuse of the three, and it was not realistic to use in our environment.
 
-SpaCy comes pre-packaged with three trained English models, all trained on the OntoNotes corpus, containing roughly 1.5 million words total. These models differ in their size; the small model is 10MB, the medium model is 91MB, and the large is 788MB. While using larger models increases the accuracy of all facets of its analysis, it also comes with a significant performance hit. For the relatively simple use-case of ScreenDoor, the small model was sufficient, and adding additional performance costs was not desirable.
+spaCy comes pre-packaged with three trained English models, all trained on the OntoNotes corpus, containing roughly 1.5 million words total. These models differ in their size; the small model is 10MB, the medium model is 91MB, and the large is 788MB. While using larger models increases the accuracy of all facets of its analysis, it also comes with a significant performance hit. For the relatively simple use-case of ScreenDoor, the small model was sufficient, and adding additional performance costs was not desirable.
 
 # What does ScreenDoor use NLP for?
 
@@ -28,7 +28,7 @@ Qualifiers attempt to evaluate whether an applicant has met a specific time requ
 
 ### Significance
 
-A significance date qualifier checks for a level of experience that meets or exceeds a certain threshold. For example:
+A significance date qualifier checks for a duration of experience that meets or exceeds a certain threshold. For example:
 
 `Do you have over 3 years of experience screening applicants with ScreenDoor?`
 
@@ -43,9 +43,10 @@ A recency qualifier checks for experience that lies within a certain date range.
 Would be considered to have a recency qualifier of 6 months.
 
 # Why not use a custom model?
-This question cropped up persistently throughout development of the program. Rather than mess around with a pretrained model, why not train a new model, custom suited to the data being imported? Barring that, why not explore SpaCy's options for model retraining? There are several reasons why this avenue was not explored.
 
-Firstly, the corpus SpaCy's model is trained on (OntoNotes), contains nearly 1.5 million words total. To get nearly the performance of SpaCy's model, a custom model would need to have a similar amount of data. Creating a comparable data source in the timeframe allotted to the project was not feasible.
+One question was raised more than once during ScreenDoor's development: rather than use a pre-trained model, not specifically designed for ScreenDoor's use case, why not train a new model? Barring that, why not explore spaCy's options for model retraining? There are several reasons why this avenue was not explored.
+
+Firstly, the corpus spaCy's model is trained on (OntoNotes), contains nearly 1.5 million words total. To get nearly the performance of SpaCy's model, a custom model would need to have a similar amount of data. Creating a comparable data source in the timeframe allotted to the project was not feasible.
 
 Secondly, a NLP model works on the level of sentences, and the information it outputs is the structural/semantic information of that sentence. To train a model would involve generating sentences, along with the breakdown of each word, in terms of its part of speech, lemma, relation to other words in the sentence, whether it belongs to a named entity...
 
