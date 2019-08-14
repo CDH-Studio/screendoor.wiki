@@ -1,3 +1,9 @@
+# Technology
+
+
+
+# Project Structure
+
 The ScreenDoor project structure is as follows. All dependencies can be found in DOCKERFILE, requirements.txt, and docker-compose.yml. 
 
 ```
