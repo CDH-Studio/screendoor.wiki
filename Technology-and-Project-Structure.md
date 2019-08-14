@@ -6,6 +6,12 @@
 * Deployment: Docker
 * Server: Gunicorn, Nginx
 
+ScreenDoor pages are directly rendered using Django views and HTML templates. Additional functionality is provided using JavaScript. All JavaScript is written in the ES6 standard and transpiled to ES5 using Babel, with additional polyfills. Features such as upload progress bars, favouriting, adding notes, sharing positions, are done using AJAX requests and responses.
+
+The [Materialize](https://materializecss.com/) CSS framework is used for a CSS base with additional styling built atop.
+
+The majority of dependencies relate to parsing data from PDF files and NLP. Other dependencies include `python-magic` for file-type validation, `cryptography` for account validation token generation, `celery` for asynchronous and scheduled task execution, `gunicorn` for WSGI HTTP serving, and `nginx` for reverse-proxying and static file delivery.
+
 # Project Structure
 
 The ScreenDoor project structure is as follows. All dependencies can be found in DOCKERFILE, requirements.txt, and docker-compose.yml. 
