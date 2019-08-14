@@ -44,7 +44,7 @@ Larger text blocks such as education, experience and assets varies significantly
 
 Once all the data is extracted from the poster, it can be added to a database model called Position and is returned to django to be saved once the user selects save.
 
-# SENSITIVE APPLICATIONS
+# PARSING AND REDACTING SENSITIVE APPLICATIONS
 
 Due to the time constraints for developing Screendoor, a request for testing data such as applications would raise concerns about personal data usage and would result in many wasted cycles waiting for date. Instead, Screendoor has used redacted data that has been produced by a redacting script that reads in sensitive data on premises. This data is then considered safe to use for testing purpose.
 
@@ -55,6 +55,16 @@ The redacting script requires a folder called sensitive to be present and expect
 ## Extracting The Application Data as a Table
 
 A government standard application form is very tabular in nature and python libraries such as tabula can extract the tables from a PDF file into a pandas dataframe. This dataframe can be traversed using rows, columns, and indexes.
+
+## Cleaning The Data
+
+After Tabula reads in the data, there is one giant dataframe that contains the tabular data of every applicant in the batch. Some of these tables contain additional columns and rows of N/A values added in due to incorrect parsing. During the cleaning step, these N/A rows and columns are removed and the dataframe is split into many smaller dataframes each representing individual applicants.
+
+
+
+## The Data Extraction Cycle
+
+Before the data extraction cycle can be explored, some details must be clarified. The goal of the script is to produce a document containing a similar tabular structure to the original except with the sensitive data removed. This is done by turning the cleaned dataframes into html and concatenating the pages together to form a batch of applicants cleaned of any sensitive data. This will be then converted back into PDF. However, certain tables such as resumes must be removed to satisfy the conditions and so they must be found and removed. Additionally, tabula does not accurately keep track of newlines after extracting the data which means that the newlines positions must also be recorded in a separate array.
 
 # REDACTED APPLICATIONS
 
