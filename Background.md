@@ -1,5 +1,0 @@
-### The Issue
-A common problem in large corporations and organizations such as the Government is the repetitive task of recruitment, making sure that the new employees have the required skill set and experience. The current method of recruitment involves hiring managers crowding around a boardroom table, grading and sharing large stacks of applicants in an effort to find the few who will be selected.
-
-### Why Screendoor
-Screendoor aims to reduce the amount of time spent by Hiring managers during recruitment, through a government tailored, easy to use web platform. Though there are many companies that claim to be able to understand and automatically grade applications, Screendoor is designed to specifically parse government applications and job postings. Additionally, Screendoor has been designed to be an assistive tool, that helps hiring managers rather than replacing them so that the final decision to hire someone is always a human one.
