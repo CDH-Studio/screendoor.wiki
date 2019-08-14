@@ -24,7 +24,7 @@ This sentence should only return `was working on a ScreenDoor` as an extract. Wh
 
 ## Qualifiers
 
-While identifying information provides good value, it is important for that information to be qualified in some way. An important use case of the information identified is any requirement(s) listed by the question. Does the question ask for over 5 years of experience with a certain skill? Does the question care if the applicant has experience within the last 6 months?
+Qualifiers attempt to evaluate whether an applicant has met a specific time requirement in a question. For instance, a question may define that "significant" experience in a particular field or with a particular skill means at least five years, or may say that the experience must have been within the past six months. "When" extracts are used to compare the dates and date ranges specified by the applicant against the question requirements, and results in a value of "passed," "failed," or "undetermined."
 
 ### Significance
 
