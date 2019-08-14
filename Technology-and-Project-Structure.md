@@ -1,3 +1,5 @@
+The ScreenDoor project structure is as follows. All dependencies can be found in DOCKERFILE, requirements.txt, and docker-compose.yml. 
+
 ```
 ├── celerybeat-schedule			# Scheduled tasks file
 ├── data				# RabbitMQ data directory
