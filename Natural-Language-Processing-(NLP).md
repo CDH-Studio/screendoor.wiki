@@ -6,10 +6,10 @@ SpaCy comes pre-packaged with three trained English models, all trained on the O
 
 # What does ScreenDoor use NLP for?
 
-ScreenDoor uses NLP to generate its "extracts", snippets of relevant data extracted from longer text. These extracts are intended to filter the "noise" of an applicant's answer, returning the most relevant pieces of information as concerns an applicant's qualifications. The goal is to allow a user to depend as much as possible on extracts when evaluating a candidate's responses.
+ScreenDoor uses NLP to generate its "extracts", snippets of relevant data extracted from longer text. These extracts are intended to filter the "noise" of an applicant's answer, returning the most relevant pieces of information as concerns an applicant's qualifications. The goal is to allow a user to rely as much as possible on extracts when evaluating a candidate's responses. Extracts are divided into two types, "when," and "how" extracts.
 
-## When extracts
-The first type of extract defined is a "when" extract, defined as either a specific time or specific time-frame, where an applicant themselves accomplished a task, worked a position, acquired a skill, or other equivalent experience. This extract is split into two parts: the date(range) identification, and the context construction. For example:
+## "When" extracts
+A "when" extract is either a date or date range, during which an applicant accomplished a task, worked in a position, acquired a skill, or indicated some other relevant experience. This extract is split into two parts: the date(range) identification, and the context construction. For example:
 
 `Between July 2015 - March 2018, I was working on ScreenDoor.`
 
