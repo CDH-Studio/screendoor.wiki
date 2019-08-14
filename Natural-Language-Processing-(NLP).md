@@ -9,11 +9,11 @@ SpaCy comes pre-packaged with three trained English models, all trained on the O
 ScreenDoor uses NLP to generate its "extracts", snippets of relevant data extracted from longer text. These extracts are intended to filter the "noise" of an applicant's answer, returning the most relevant pieces of information as concerns an applicant's qualifications. The goal is to allow a user to rely as much as possible on extracts when evaluating a candidate's responses. Extracts are divided into two types, "when," and "how" extracts.
 
 ## "When" extracts
-A "when" extract is either a date or date range, during which an applicant accomplished a task, worked in a position, acquired a skill, or indicated some other relevant experience. This extract is split into two parts: the date(range) identification, and the context construction. For example:
+A "when" extract is either a date or date range, during which an applicant accomplished a task, worked in a position, acquired a skill, or indicated some other relevant experience. This type of extract is split into two parts: the date(range) identification, and the context construction. Take this example sentence written by a job applicant:
 
 `Between July 2015 - March 2018, I was working on ScreenDoor.`
 
-In this example, the date would be identified as `Between July 2015 - March 2018`, with the context of this being `working on ScreenDoor`. This is similar to a relationship extraction, albeit without knowing what the relationship is, or even what it could be. See ___ for detail on how this process works.
+In this example, the date would be identified as `Between July 2015 - March 2018`, with the context of this being `working on ScreenDoor`. This is similar to a relationship extraction, albeit without knowing what the relationship is, or even what it could be.
 
 ## How extracts
 The second type of extract defined is a "how" extract, defined as a specific action, duty, task, or otherwise an applicant themselves did. This extract attempts to atomize its information as much as possible, such that the minimum amount of information is returned, to minimize noise. For example:
