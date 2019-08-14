@@ -62,11 +62,17 @@ After Tabula reads in the data, there is one giant dataframe that contains the t
 
 ## Extracting Raw Text
 
-Certain tables such as resumes must be removed as they contain private details and since Tabula does not keep track of headers or any text not part of a table, Tika must be used. Tika turns the PDF file into a string that is stored for further use in the program.
+Since Tabula does not keep track of headers or any text not part of a table, Tika must be used. Tika turns the PDF file into a raw text that is stored in a string for further use in the program. The string is also separated into an array where every index contains a separate application.
 
-## The Data Extraction Cycle
+## Identify Resume
 
-Before the data extraction cycle can be explored, some details must be clarified. The goal of the script is to produce a document containing a similar tabular structure to the original except with the sensitive data removed. This is done by turning the cleaned dataframes into html and concatenating the pages together to form a batch of applicants cleaned of any sensitive data. This will be then converted back into PDF. However,  Additionally, tabula does not accurately keep track of newlines after extracting the data which means that the newlines positions must also be recorded in a separate array.
+Certain tables such as resumes must be removed as they contain private details. By searching the raw text for every applicant for the resume header, the first 3-5 words of the resume can be found and stored in an array. This is so that during data extraction if a cell starts with the same 3-5 words, it is identified as a Resume and ignored.
+
+## Identify Complementary Answers
+
+The problem with with Tabula library is that several newlines in a row are concatenated to a single newline. To overcome this issue, the complementary answers in the raw text are extracted with their original newlines. When these answers are identified during data extraction, the original text is subbed in with the newlines replaced by a special character string. This is so that the parsing script can identify the original document newlines from any that are inserted or removed by external libraries.
+
+## 
 
 # REDACTED APPLICATIONS
 
