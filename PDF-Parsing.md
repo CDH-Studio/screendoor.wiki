@@ -54,11 +54,11 @@ The redacting script requires a folder called sensitive to be present and expect
 
 ## Extracting The Application Data as a Table
 
-A government standard application form is very tabular in nature and python libraries such as tabula can extract the tables from a PDF file into a pandas dataframe. This dataframe can be traversed using rows, columns, and indexes.
+A government standard application form is very tabular in nature and python libraries such as tabula can extract the tables from a PDF file into a pandas dataframes. These dataframes can be traversed using rows, columns, and indexes.
 
 ## Cleaning The Data
 
-After Tabula reads in the data, there is one giant dataframe that contains the tabular data of every applicant in the batch. Some of these tables contain additional columns and rows of N/A values added in due to incorrect parsing. During the cleaning step, these N/A rows and columns are removed and the dataframe is split into many smaller dataframes each representing individual applicants.
+After Tabula reads in the data, there is a list of dataframes that contains the tabular data of every applicant in the batch. Some of these tables contain additional columns and rows of N/A values added in due to incorrect parsing. During the cleaning step, these N/A rows and columns are removed and the list of dataframes is split into many smaller lists of dataframes each representing individual applicants.
 
 ## Extracting Raw Text
 
@@ -80,11 +80,34 @@ Some tables in the original PDF are split across tables but are recognized as se
 
 If a private field such as Address is detected, the value is deleted and instead replaced with the value "REDACTED".
 
-##  Render Tables into HTML
+##  Render Tables Into HTML
 
 The redacted tables are converted into HTML using Weasyprint and rendered using CSS to make the tables parse friendly. The pages are collected into a document and written into a final redacted document that is placed in the proper directory within the redacted folder.
 
 # PARSING APPLICATIONS
 
+The applications that were used to writhe the application parsing script were redacted files with slightly different format than the original file. The tables are read using the Tabula library much like how the redactor reads in sensitive files.
 
+## Cleaning The Dataframes
+
+The dataframes extracted by Tabula  are cleaned before any processing can occur. Each table's data is first converted into strings and any newlines stored as special characters by the redactor are converted back into newlines. N/A filled columns and rows are removed and the number of applicants in the batch of applications are counted. As every applicant is processed, the loading bar indicating total progress is updated.
+
+## Merging Split Data
+
+Any split dataframes are merged based of common structuring rules observed in government application forms. 
+
+## The Data Extraction Cycle
+
+For every dataframe, a general check if the dataframe contains values and is not None is made. If passed, multiple checks are performed checking to see if the Dataframe is:
+* A question or an answer dataframe
+* An education dataframe
+* A stream dataframe
+* If the dataframe contains a classification
+* If the dataframe contains any single_line values Ex. Primary Language
+
+Depending on the check, the subsequent data is extracted and inserted into it's corresponding model. For example, an answer's data would be inserted into a FormAnswer model.
+
+## Applicant ID Generation and Model Saving
+
+Once all of the data has been extracted, every generated model such as FormQuestions and FormAnswers are concatenated into a list. Every item in the list is saved and set to the parent applicant being processed at the time.
 
