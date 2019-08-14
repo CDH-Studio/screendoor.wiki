@@ -1,3 +1,0 @@
-CDH-Studio is a 16-week internship program organized by Innovation, Science and Economic Development Canada (ISED). It acts as a sandbox where students create projects leveraging new technologies such as machine learning to solve issues in the Government. In Scrum teams of three, teams take projects from an ideation to release whilst practicing agile methodologies.
-
-For more information, check out the main [website](https://cdhstudio.ca/).
