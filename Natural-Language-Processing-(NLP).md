@@ -24,7 +24,7 @@ This sentence should only return `was working on a ScreenDoor` as an extract. Wh
 
 ## Qualifiers
 
-Qualifiers attempt to evaluate whether an applicant has met a specific time requirement in a question. For instance, a question may define that "significant" experience in a particular field or with a particular skill means at least five years, or may say that the experience must have been within the past six months. "When" extracts are used to compare the dates and date ranges specified by the applicant against the question requirements, and results in a value of "passed," "failed," or "undetermined."
+Qualifiers attempt to evaluate whether an applicant has met a specific time requirement in a question. For instance, a question may define that "significant" experience in a particular field or with a particular skill means at least five years, or may say that the experience must have been within the past six months. "When" extracts are used to compare the dates and date ranges specified by the applicant against the question requirements, and results in a value of "passed," "failed," or "indeterminate."
 
 ### Significance
 
@@ -48,19 +48,17 @@ One question was raised during ScreenDoor's development: rather than use a pre-t
 
 Firstly, the corpus on which spaCy's model is trained (OntoNotes), contains nearly 1.5 million words total. To get close to the performance of SpaCy's model, a custom model would require a similar amount of data. Amassing a comparable amount of annotated data in the nearly four-month time-frame of the project was not feasible.
 
-Secondly, an NLP model works on the level of sentences, and the information it outputs is the structural/semantic information of that sentence. To fully train a complete model would involve generating hundreds of test sentences, along with the breakdown of each word, in terms of its part of speech, lemma, relation to other words in the sentence, whether it belongs to a named entity, etc.
+Secondly, an NLP model works on the level of sentences, and the information it outputs is the structural/semantic information of that sentence. To fully train a complete model would involve generating hundreds of test sentences, along with the breakdown of each word, in terms of its part of speech, lemma, relation to other words in the sentence, whether it belongs to a named entity, etc. While retraining a model could allow for specific targeting of certain qualities (e.g. only annotating named entities to train the NER), it would still require manual annotation, a process none of our team members were willing to undergo.
 
-Both of these issues meant that training a model was not feasible for a small-scope NLP program such as ScreenDoor. Additionally, adding new training values to the model was not feasible for the same reasons. 
-
-Note: spaCy's model retraining _does_ allow for specific aspects of the analysis to be retrained. For example, retraining the named entity recognition would only require annotation of the named entities within a sentence. However, this does not solve the issue of effective retraining requiring hundreds of test cases. The volume required was the main inhibitor for our team.
+Both of these issues meant that training a model was not feasible for a small-scope NLP program such as ScreenDoor. Additionally, adding new training values to the model was not feasible for similar reasons. 
 
 ## The alternative
 
-SpaCy was chosen as the NLP engine for ScreenDoor due primarily to its ease of extensibility. The major source of this extensibility used for the project was spaCy Entity Ruler, which allowed for modifications of the "pipeline." The standard spaCy pipeline can be visualized in the following way:
+SpaCy was chosen as the NLP engine for ScreenDoor due primarily to its ease of extensibility. The major source of this extensibility used for the project was spaCy's Entity Ruler, which allowed for modifications of the "pipeline." The standard spaCy pipeline can be visualized in the following way:
 
 ![SpaCy's pipeline](https://d33wubrfki0l68.cloudfront.net/16b2ccafeefd6d547171afa23f9ac62f159e353d/48b91/pipeline-7a14d4edd18f3edfee8f34393bff2992.svg)
 
-SpaCy supports the creation and modification of new pipeline objects that can add or modify attributes on the end result. Most importantly, these pipelines can be added anywhere in the process, and given any priority. Moreover, pipeline components later in the pipe can freely use information from the earlier components to build their information. This allows for the creation of an entity ruler, running after the part of speech tagger and the named entity recognizer, to use the parts of speech and generated entities to create new entities, which spaCy respects over those it already created. For example:
+SpaCy supports the creation and modification of new pipeline objects that can add or modify attributes on the end 'document'. Most importantly, these pipelines can be added anywhere in the process, and given any priority. Moreover, pipeline components later in the pipe can freely use information from the earlier components to build their information. This allows for the creation of an entity ruler, running after the part-of-speech tagger and the named entity recognizer, to use information those components provided to create new entities, which spaCy respects over those it already created. For example:
 
 ```
 {'label': 'DATE RANGE', 'pattern': [
@@ -71,13 +69,13 @@ SpaCy supports the creation and modification of new pipeline objects that can ad
 ]}
 ```
 
-The object above creates a new named entity with the label DATE RANGE, defined as an optional term 'between', followed by any number of Dates, the word and, and any number of Dates. Using this as an example, the string 'Between October 2015 and July 2019', which normally gets identified as two entities (October 2015, July 2019) would instead return a single 'date range' entity: 'between October 2015 and July 2019'. Any further pipeline components using any named entities would respect this new 'date range', as though it were always there.
+The object above creates a new named entity with the label DATE RANGE, defined as an optional term `between`, followed by any number of Dates, the word `and`, and any number of Dates. Using this as an example, the string `Between October 2015 and July 2019`, which normally gets identified as two entities (`October 2015`, `July 2019`) would instead return a single 'date range' entity: `between October 2015 and July 2019`. Any further pipeline components using any named entities would respect this new 'date range', as though it were always there.
 
 ### Why the entity ruler is needed
 
-The entity ruler allows for the date identification to function according to ScreenDoor's needs. This is for two reasons, both of them important. Firstly, it allows for fixing of any faulty date formats that spaCy does not recognize "out of the box." Dates such as `Apr. 2015 ~ Feb. 2019` (the ~ (tilde) character has no grammatical meaning in English), `since 2011' (to be interpreted as '2011 to present'), and `09/2015-10/2016` (meant as 'September 2015 to October 2015') are just a few examples of the problematic date entities that spaCy does not catch by default.
+The entity ruler allows for the date identification to function according to ScreenDoor's needs. This is for two reasons, both of them important. Firstly, it allows for fixing of any faulty date formats that spaCy does not recognize "out of the box." Dates such as `Apr. 2015 ~ Feb. 2019` (the '~' character has no grammatical meaning in English), `since 2011` (to be interpreted as '2011 to present'), and `09/2015-10/2016` (meant as 'September 2015 to October 2015') are just a few examples of the problematic date entities that spaCy does not catch by default.
 
-Secondly, it allows for durations (as mentioned in the above section), to be identified as single entities rather than two distinct entities. This is crucial to both the understanding of the extracts (as an applicant writing, say 2011-2015, intends for that to be interpreted as a single _duration_ rather than two _bounds_), as well as determining the efficacy qualifier logic, which attempts to determine how much experience an applicant has in total. While durations can be determined and added/subtracted from each other, individual dates do not give that information.
+Secondly, it allows for durations (as mentioned in the above section), to be identified as single entities rather than two distinct entities. This is crucial to both the understanding of the extracts (as an applicant writing, say 2011-2015, intends for that to be interpreted as a single _duration_ rather than two _bounds_), as well as being the defining feature of the qualifier logic, which attempts to determine how much experience an applicant has in total. While durations can be determined and added/subtracted from each other, individual dates do not give that information.
 
 # Specific pitfalls
 
@@ -111,7 +109,7 @@ The important nuance here is that _new lines are not sentence terminators_. The 
 
 Such that each bullet pointed list element would be interpreted as a single sentence/unit. This means that, in order for the NLP to function properly, the answer must first be stripped of all its newline characters, and replaced with the punctuation characters needed for the answer to be interpreted by the NLP model as it was intended to be read by human eyes.
 
-Note: new line characters are not preserved in extracts, as occasionally the NLP model gets tripped up with the presence of white space at the start/end of sentences. While this caused some issues with making links between the NLP extracts and where they originated in the original text, it was needed for the NLP system to become functional.
+Note: new line characters are not preserved in extracts, as occasionally the NLP model gets tripped up with the presence of white space at the start/end of sentences. While this caused some issues with making links between the NLP extracts and where they originated in the original text, this modification was needed for the NLP system to become functional.
 
 ## Date ambiguity
 
@@ -123,11 +121,11 @@ Between 2013-2015
 Between July 2013 - July 2015
 ```
 
-At first, it seems that these dates provide the same information: a range of 2 years. However, there are important differences to be made between these dates. The first date, '2 years', is inadmissible due to not being able to veritably determine when those two years happened. For recency qualifiers, the statement '2 years' is meaningless. For significance qualifiers, if an applicant peppers their statement with dates such as '2 years', '5 years', etc., it is then impossible to determine the exact number of years that applicant possesses. Would it be seven years, or would it be anywhere from five to seven years, depending on when those experiences might overlap? If so, how does those dates relate to dates that can be quantified?
+At first, it seems that these dates provide the same information: a range of 2 years. However, there are important differences to be made between these dates. The first date, `2 years`, is inadmissible due to not being able to veritably determine when those two years happened. For recency qualifiers, the statement `2 years` is meaningless. For significance qualifiers, if an applicant peppers their statement with dates such as `2 years`, `5 years`, etc., it is then impossible to determine the exact number of years that applicant possesses. Would it be seven years, or would it be anywhere from five to seven years, depending on when those experiences might overlap? If so, how does those dates relate to dates that can be quantified?
 
 Dates following the style of `2013-2015` have a similar inherent issue in that they are ambiguous. At first, it seems apparent that this date means two years. However, it is possible that this applicant is referring to `December 2013-January 2015`, which would actually be a period of just over _one_ year. It could also refer to 'January 2013 - December 2015', which would actually be a period of just under _three_ years. What would be the correct interpretation, if any?
 
-Currently, ScreenDoor tosses out any `2 years` styled dates, which cannot be linked to any specific date months. Dates that only mention years are taken as they are logically parsed (in the above example, 2 years), despite the ambiguity that can arise. Testing has shown only a handful of cases where this line causes false negatives, but custom logic would need to be appended to the qualifier logic if it becomes more common.
+Currently, ScreenDoor tosses out any `2 years` styled dates, which cannot be linked to any specific date months. Dates that only mention years are taken as they are logically parsed (in the above example, 2 years), despite the ambiguity that can arise. Testing has shown only a handful of cases where this line causes false negatives, but custom logic would need to be appended to the qualifier logic if these cases become more problematic.
 
 ## Subject identification
 
@@ -140,7 +138,7 @@ I used ScreenDoor for screening applicants.
 My team used ScreenDoor for screening applicants.
 ```
 
-Recall that the goal of the NLP processing is to only return the information that a manager would be looking for in an answer. The criteria that comprises that information is restricted to only information that can be veritably linked to actions/experiences to the _applicant_. In other words, somebody stating `my team did this` would not be permissible, as it is not clear what role the applicant played. Similarly, stating `my company did this` is not direct enough, despite the applicant most likely being a part of that statement, and intending it to be interpreted as such.
+Recall that the goal of the NLP processing is to only return the information that a manager would be looking for in an answer. The criteria that comprises that information is restricted to only information that can be veritably linked to actions/experiences of the _applicant_. In other words, the statement `my team did this` would not be permissible, as it is not clear what role the applicant played. Similarly, the statement `my company did this` is not direct enough, despite the applicant most likely being a part of that statement, and intending it to be interpreted as such.
 
 This is the root cause for the subject identification functions, which attempt to filter out any cases of subjects that do not refer to the applicant themselves. While on the surface, this is a benign process (use NLP to identify the subject of the sentence, determine if it meets specific criteria), this introduces a large issue that could not easily be solved with ScreenDoor's relatively simple NLP setup. Consider the following:
 
@@ -151,6 +149,6 @@ This is the root cause for the subject identification functions, which attempt t
 -Hired recruits to my team.
 ```
 
-This is a case of what was internally referred to as a "implied subject", common with list structures like the above. In cases like these, there is no subject evident in the sentences the applicant creates. While in certain situations it would potentially be possible to derive a subject from earlier in the sentence, entire answers often took the form of these bullet points. In these cases, no subject could be determined, and the NLP processing must as a result start making judgement calls.
+This is a case of what was internally referred to as a _"implied subject"_, common with list structures like the above. In cases like these, there is no subject evident in the sentences the applicant creates. While in _certain_ situations it would potentially be possible to derive a subject from earlier in the applicant's answer, entire answers often took the form of these bullet points. In these cases, no subject could possibly be determined, and a judgement call needed to be made on these styles of answers.
 
-In cases like these, should the NLP adopt a [open-world assumption](https://en.wikipedia.org/wiki/Open-world_assumption) (if no subject is identified, the subject must be referring to themselves), or a [closed-world assumption](https://en.wikipedia.org/wiki/Closed-world_assumption) (if no subject is identified, the answer is impermissible)? In its current form, ScreenDoor is adopting an open-world belief, but there is no guarantee that either approach to subject identification is superior than the other. It may be the case as well that this problem is unsolvable with ScreenDoor's current approach.
+In these cases, should the NLP adopt a [open-world assumption](https://en.wikipedia.org/wiki/Open-world_assumption) (if no subject is identified, the subject must be referring to themselves), or a [closed-world assumption](https://en.wikipedia.org/wiki/Closed-world_assumption) (if no subject is identified, the answer is impermissible)? In its current form, ScreenDoor is adopting an open-world assumption, but there is no guarantee that either approach to subject identification is superior than the other. It may be the case as well that this problem is unsolvable with ScreenDoor's current approach.
