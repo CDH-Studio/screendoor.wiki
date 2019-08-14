@@ -15,12 +15,12 @@ A "when" extract is either a date or date range, during which an applicant accom
 
 In this example, the date would be identified as `Between July 2015 - March 2018`, with the context of this being `working on ScreenDoor`. This is similar to a relationship extraction, albeit without knowing what the relationship is, or even what it could be.
 
-## How extracts
-The second type of extract defined is a "how" extract, defined as a specific action, duty, task, or otherwise an applicant themselves did. This extract attempts to atomize its information as much as possible, such that the minimum amount of information is returned, to minimize noise. For example:
+## "How" extracts
+A "how" extract is defined as a specific action, duty, or task an applicant described themselves doing. This extract attempts to atomize its information as much as possible, such that the minimum amount of information is returned, to minimize noise. For example:
 
 `I was working on ScreenDoor, as well as working on things besides ScreenDoor.`
 
-It would be desirable for the extract to only return `was working on a ScreenDoor`, as while the latter half of the sentence could be a valid experience, it would be preferable to have it as another extract if that were the case.
+This sentence should only return `was working on a ScreenDoor` as an extract. While the latter half of the sentence could be a valid experience, it should be returned as a separate extract if that is the case.
 
 ## Qualifiers
 
