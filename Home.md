@@ -1,5 +1,9 @@
+ScreenDoor is open-source software for use by hiring managers in the Government of Canada, built by [CDH-Studio](https://github.com/CDH-Studio/screendoor/wiki/CDH-Studio) co-op students. It assists users to review large numbers of applications received in PDF format and uses Natural Language Processing to extract highlights from users' written responses to application questions.
+
+[Usage](https://github.com/CDH-Studio/screendoor/wiki/Usage)
+
 #### Welcome to Screendoor's documentation. Here you can find:
-* Information on the project's parent organization, [CDH-Studio](https://github.com/CDH-Studio/screendoor/wiki/CDH-Studio)
+
 * The [background behind Screendoor](https://github.com/CDH-Studio/screendoor/wiki/Background)
 * The [tech stack used](https://github.com/CDH-Studio/screendoor/wiki/Tech-Stack)
 
