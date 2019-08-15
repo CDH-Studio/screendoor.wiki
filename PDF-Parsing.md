@@ -20,11 +20,11 @@ Since jobs.gc.ca renders job information using JavaScript, the information canno
 
 ## Processing job posters
 
-Government job posters are uniform in overall appearance, but have very loose restrictions on the type of content that can be found within each poster. The main structure of every job poster can be classified into two sections: 
-* Detail Fields
-* Education, Experience, and Assets
+While government job posters are relatively uniform, variation can exist to the extent that a "one size fits all" solution is difficult to execute. Each job poster can be divided into two sections: 
+* Detail fields
+* Education, experience, and assets
 
-## Identify Subsections
+## Identifying subsections
 
 Some identified similarities was how each poster had a header containing all of the detail fields such as salary, reference number, etc. Under each header the types of qualifications such as essential and assets were specified in strictly formatted questions. These similarities can be used to split the string into smaller strings such as header, experience, educations, and assets. 
 
