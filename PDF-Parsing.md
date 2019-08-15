@@ -1,28 +1,24 @@
-# PARSING IN SCREENDOOR
+# Reliance on PDF as data source
 
-Due to the constraints of the project, most of input data consists of PDF files which cannot be easily parsed due to no underlying data structure. To account for this, parsing scripts had to be written for three main types of input being:
+Since this project was conceived as fitting in to an existing organizational process relying on PDF files, it relies on PDF files as its data source. Since PDF is not structured data, it presented a number of challenges, both for parsing job posters any applications.
 
-* Job Posters
-* Sensitive Applications (Requires Redacting)
-* Redacted Applications
+# Job posters
 
-# JOB POSTER
+Job posters contain information about a position to be hired for within the Government of Canada, and the requirements that each applicant is expected to meet. While they may be received by hiring managers or HR in PDF format, they are also available publicly from the federal government's hiring portal, jobs.gc.ca.
 
-Job posters contain information of the job position and the requirements that each applicant are expected to meet. They are what Screendoor uses to create job positions that users can use to upload applications and share with other users.
+## Importing job posters
 
-## Importing Job Posters
-
-There are two ways to import a job poster into Screendoor, URL or by file upload.
+Job posters can be imported into Screendoor via URL or PDF file upload.
 
 ### File upload
 
-If a user selected file upload, the file will be read into a string using a python PDF-To-Text library called tika. The string is cleaned of any footers or headers that were read in by mistake before being processed.
+Files are translated into a string using a Python wrapper for the Java library `Tika`. Our script then cleans the string of any footers or headers that were read in before being processed.
 
 ### URL upload
 
-If a user selected url upload, the user can input a URL to a job poster found on government job search website. However, since the government website renders pages using javascript, a python library called Selenium can emulate a user and load up the contents behind the javascript. Selenium then returns the html of the job poster which is read into a temporary PDf using the python library called Weasyprint. The PDF then undergoes the same cleaning and processing as it would through file upload.
+Since jobs.gc.ca renders job information using JavaScript, the information cannot be easily scraped. ScreenDoor utilizes `Selenium`, a framework for testing web applications, to return the HTML content of the job poster. To allow URL and file input to be processed using the same script, that HTML is rendered as a PDF file using the Python-based `Weasyprint`, and then processed.
 
-## Processing the Job Poster
+## Processing job posters
 
 Government job posters are uniform in overall appearance, but have very loose restrictions on the type of content that can be found within each poster. The main structure of every job poster can be classified into two sections: 
 * Detail Fields
