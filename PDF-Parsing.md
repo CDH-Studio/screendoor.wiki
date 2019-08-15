@@ -28,13 +28,13 @@ While government job posters are relatively uniform, variation can exist to the 
 
 A consistent feature of job posters is a header containing all of the detail fields such as salary, reference number, etc. A header is followed by a section outlining the qualifications and assets required for the position. Various patterns are used split the position string into smaller strings such as header, experience, educations, and assets. 
 
-### Parsing Detail Fields
+### Parsing detail fields
 
-Using Fuzzywuzzy, the python library that handles fuzzy logic, matching fields such as salary and reference number requires a conditional statement that checks if the ratio of similarity is higher than the set threshold which is 80% for detail fields.
+Due to small variations between job posters, fuzzy logic is used to match fields such as salary or referenced number. FuzzyWuzzy, a Python library, is used to identify a ratio of similarity between a predefined term such as "salary" and the fields of the job poster. For detail fields, a ratio of 80 per cent has been used.  
 
-### Parsing Education, Experience, and Assets
+### Parsing education, experience, and asset criteria
 
-Larger text blocks such as education, experience and assets varies significantly between posters, to the point that any general sentence-splitter function would not be enough to extract the requirements. To address this problem, regex rules were written to identify headers in the text block such as "EDUCATION" or "NOTE:". These headers were used to separate the text further into smaller text blocks that can be filtered out based on an array of ignored sections. Once the sections of relevant requirement are left, more regex laws are written to separate the sentences and these sentences are considered as requirements. Some sentences are definitions or extra information, and are cleaned out using another array of excluded sentences. Through trial and error, this parsing cycle has been improved based of the results of 100 job posters.
+Formatting of education, experience, and asset criteria varies significantly between job posters, to the point that any general sentence-splitting function would not suffice. To address this problem, regular expressions are used to identify headers in the text block such as "EDUCATION." These headers are then used to separate the text further into smaller text blocks that can be filtered out based on an array of text that can be ignored. Once the relevant requirement are left, more regular expressions are used to separate the sentences. The strings remaining are taken as requirements. Still, some sentences consist of definitions, or additional information, and are cleaned out using another array of excluded sentences. Through trial and error, this parsing cycle has been improved based on the results of 100+ job posters.
 
 ### Add Data to Database Model
 
