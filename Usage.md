@@ -2,7 +2,7 @@
 
 ![](https://user-images.githubusercontent.com/44000390/63026238-cdd2ad80-be78-11e9-9f1b-de3c887dd49a.png)
 
-When first accessing ScreenDoor, users will find a login form asking for e-mail address and password. Click the "CREATE ACCOUNT" button found to the left of the "LOGIN" button to begin the process of creating an account. A valid canada.ca e-mail address must be used for registration. Enter a valid e-mail address, password, and password confirmation, then click "CREATE ACCOUNT." Users should should then receive an e-mail containing a secure link to verify their address and activate their ScreenDoor account. Upon clicking the link, a user should see the login screen, and a message confirming account authentication. Log in to the account using the credentials set during account creation.
+When first accessing ScreenDoor, users will find a login form asking for e-mail address and password. Click the `CREATE ACCOUNT` button found to the left of the `LOGIN` button to begin the process of creating an account. A valid canada.ca e-mail address must be used for registration. Enter a valid e-mail address, password, and password confirmation, then click `CREATE ACCOUNT`. Users should should then receive an e-mail containing a secure link to verify their address and activate their ScreenDoor account. Upon clicking the link, a user should see the login screen, and a message confirming account authentication. Log in to the account using the credentials set during account creation.
 
 ![](https://user-images.githubusercontent.com/44000390/63026354-07a3b400-be79-11e9-997d-8e45251ece29.png)
 
@@ -10,21 +10,21 @@ When first accessing ScreenDoor, users will find a login form asking for e-mail 
 
 ### Importing job posters
 
-After logging in for the first time, users will be greeted by a message instructing them to add a position. In order to process applications and view results, a user must first add the job posting to which those applicants have applied. On the left of the screen is a sidebar with options such as "View Positions" and "New Position." If the sidebar does not appear, click the icon at the top of the page to the left of the ScreenDoor logo. Then, click "New Position." To upload a job poster already in PDF format, click "PDF." Otherwise, click "URL", find the jobs.gc.ca web address of the position to add, and paste the URL into the text field.
+After logging in for the first time, users will be greeted by a message instructing them to add a position. In order to process applications and view results, a user must first add the job posting to which those applicants have applied. On the left of the screen is a sidebar with options such as `View Positions` and `New Position`. If the sidebar does not appear, click the icon at the top of the page to the left of the ScreenDoor logo. Then, click `New Position`. To upload a job poster already in PDF format, click `PDF`. Otherwise, click `URL`, find the jobs.gc.ca web address of the position to add, and paste the URL into the text field.
 
 ![](https://user-images.githubusercontent.com/44000390/63026409-22762880-be79-11e9-8880-60d100e44047.png)
 
-From there, users have an opportunity to review how the application has processed the job poster and make any required edits. Clicking the "EDIT" button on the top right of the position information allows a user to edit each field (e.g., Classification, Date closed), as well as add or remove specific education, experience, or asset requirements. Users will also be able to edit the position again after importing. When finished editing, click "Save" to go the ScreenDoor home page with the newly imported position.
+From there, users have an opportunity to review how the application has processed the job poster and make any required edits. Clicking the `EDIT` button on the top right of the position information allows a user to edit each field (e.g., Classification, Date closed), as well as add or remove specific education, experience, or asset requirements. Users will also be able to edit the position again after importing. When finished editing, click `Save` to go the ScreenDoor home page with the newly imported position.
 
 ### Sharing job posters
 
-If multiple users are part of the same hiring process, a user can share access to the a job posting they have imported. To do so, go to the detailed view of the position by clicking the "VIEW" button, or clicking the position title. Then, click the "ADD USERS" button in order to open the add users dialogue. From there, a user will see an input field and a list of users with access to that position, starting with their own e-mail address. To add another registered ScreenDoor user, type the user's e-mail address into the field, then click "ADD USER." If the new user is not registered, or the user has not entered an e-mail address, an error will be displayed. If the new user is successfully added to the position, their e-mail address will appear on the list with a red "X" that, when clicked, will remove that new user from access to the position. A user cannot remove themselves from a position.
+If multiple users are part of the same hiring process, a user can share access to the a job posting they have imported. To do so, go to the detailed view of the position by clicking the `VIEW` button, or clicking the position title. Then, click the `ADD USERS` button in order to open the add users dialogue. From there, a user will see an input field and a list of users with access to that position, starting with their own e-mail address. To add another registered ScreenDoor user, type the user's e-mail address into the field, then click `ADD USER`. If the new user is not registered, or the user has not entered an e-mail address, an error will be displayed. If the new user is successfully added to the position, their e-mail address will appear on the list with a red "X" that, when clicked, will remove that new user from access to the position. A user cannot remove themselves from a position.
 
 ### Importing applications
 
 ![](https://user-images.githubusercontent.com/44000390/63026491-4afe2280-be79-11e9-855e-613d8e6c7a94.png)
 
-Once a user has access to a position - through uploading a job poster, or having a position shared with them - they can upload completed applications to be processed. From the positions list, or a specific position, click the "UPLOAD APPLICATIONS" button, then select one or more PDF files from a hard drive containing applications for this position. After a file has been selected, press the "UPLOAD" button to begin processing the applications. For large files, it may take several seconds to begin processing. 
+Once a user has access to a position - through uploading a job poster, or having a position shared with them - they can upload completed applications to be processed. From the positions list, or a specific position, click the `UPLOAD APPLICATIONS` button, then select one or more PDF files from a hard drive containing applications for this position. After a file has been selected, press the `UPLOAD` button to begin processing the applications. For large files, it may take several seconds to begin processing. 
 
 ![](https://user-images.githubusercontent.com/44000390/63026531-5a7d6b80-be79-11e9-98d4-f505266abcaa.png)
 
@@ -44,7 +44,7 @@ From the position screen, the list of applicants can be found under the position
 
 **Favouriting applicants**
 
-A star icon on the left side of each applicant row indicates whether a user has added that applicant to their favourites list. A hollow star is a non-favourited applicant, while a filled-in star is favourited. To add or remove a user from the favourites list, click the star. Clicking the "FAVOURITES" button to the right of "FILTER" will filter the applicant list to include only applicants on a user's favourite list.
+A star icon on the left side of each applicant row indicates whether a user has added that applicant to their favourites list. A hollow star is a non-favourited applicant, while a filled-in star is favourited. To add or remove a user from the favourites list, click the star. Clicking the `FAVOURITES` button to the right of `FILTER` will filter the applicant list to include only applicants on a user's favourite list.
 
 **Exporting a Screening Evaluation Sheet PDF**
 
