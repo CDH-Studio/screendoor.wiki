@@ -36,55 +36,25 @@ Due to small variations between job posters, fuzzy logic is used to match fields
 
 Formatting of education, experience, and asset criteria varies significantly between job posters, to the point that any general sentence-splitting function would not suffice. To address this problem, regular expressions are used to identify headers in the text block such as "EDUCATION." These headers are then used to separate the text further into smaller text blocks that can be filtered out based on an array of text that can be ignored. Once the relevant requirement are left, more regular expressions are used to separate the sentences. The strings remaining are taken as requirements. Still, some sentences consist of definitions, or additional information, and are cleaned out using another array of excluded sentences. Through trial and error, this parsing cycle has been improved based on the results of 100+ job posters.
 
-### Add Data to Database Model
+### Populating the database
 
-Once all the data is extracted from the poster, it can be added to a database model called Position and is returned to django to be saved once the user selects save.
-
-# REDACTING SENSITIVE APPLICATIONS
-
-Due to the time constraints for developing Screendoor, a request for testing data such as applications would raise concerns about personal data usage and would result in many wasted cycles waiting for date. Instead, Screendoor has used redacted data that has been produced by a redacting script that reads in sensitive data on premises. This data is then considered safe to use for testing purpose.
+Once all relevant data is extracted from the poster, its fields populate Position and Requirement tables in the database using Django's ORM.
 
 ## File Structure
 
 The redacting script requires a folder called sensitive to be present and expects all sensitive files to be placed in this folder. It will then create a folder name redacted and as it redacts documents in the sensitive folder it will recreate the corresponding file structure within the redacted folder.
 
-## Extracting The Application Data as a Table
+# Processing applications
 
-A government standard application form is very tabular in nature and python libraries such as tabula can extract the tables from a PDF file into a pandas dataframes. These dataframes can be traversed using rows, columns, and indexes.
+## Personal information
 
-## Cleaning The Data
+For privacy reasons, ScreenDoor has been developed and tested using data stripped of all personal or identifying information.
 
-After Tabula reads in the data, there is a list of dataframes that contains the tabular data of every applicant in the batch. Some of these tables contain additional columns and rows of N/A values added in due to incorrect parsing. During the cleaning step, these N/A rows and columns are removed and the list of dataframes is split into many smaller lists of dataframes each representing individual applicants.
+## Converting to dataframes
 
-## Extracting Raw Text
+Completed applications are filled out via web forms on jobs.gc.ca, and are transmitted to hiring managers in PDF format comprised of tables with a key column and a value column. These tables are read using `tabula-py`, a Python wrapper for the Tabula Java library that reads in table data from PDF files and translates them into DataFrames, a `pandas` data structure.
 
-Since Tabula does not keep track of headers or any text not part of a table, Tika must be used. Tika turns the PDF file into a raw text that is stored in a string for further use in the program. The string is also separated into an array where every index contains a separate application.
-
-## Identify Resume
-
-Certain tables such as resumes must be removed as they contain private details. By searching the raw text for every applicant for the resume header, the first 3-5 words of the resume can be found and stored in an array. This is so that during data extraction if a cell starts with the same 3-5 words, it is identified as a Resume and removed.
-
-## Identify Complementary Answers
-
-The problem with with Tabula library is that several newlines in a row are concatenated to a single newline. To overcome this issue, the complementary answers in the raw text are extracted with their original newlines. When these answers are identified during data extraction, the original text is subbed in with the newlines replaced by a special character string. This is so that the parsing script can identify the original document newlines from any that are inserted or removed by external libraries.
-
-## Merge Split Tables
-
-Some tables in the original PDF are split across tables but are recognized as separate tables by Tabula. These tables are identified and merged by taking advantage of the rigid formatting found in government application formats. For example, a question is always followed by an answer and so if there is no answer after a question, an assumption that this is a case of a split table can be made.
-
-##  Redact Fields
-
-If a private field such as Address is detected, the value is deleted and instead replaced with the value "REDACTED".
-
-##  Render Tables Into HTML
-
-The redacted tables are converted into HTML using Weasyprint and rendered using CSS to make the tables parse friendly. The pages are collected into a document and written into a final redacted document that is placed in the proper directory within the redacted folder.
-
-# PARSING APPLICATIONS
-
-The applications that were used to writhe the application parsing script were redacted files with slightly different format than the original file. The tables are read using the Tabula library much like how the redactor reads in sensitive files.
-
-## Cleaning The Dataframes
+## Cleaning the dataframes
 
 The dataframes extracted by Tabula  are cleaned before any processing can occur. Each table's data is first converted into strings and any newlines stored as special characters by the redactor are converted back into newlines. N/A filled columns and rows are removed and the number of applicants in the batch of applications are counted. As every applicant is processed, the loading bar indicating total progress is updated.
 
