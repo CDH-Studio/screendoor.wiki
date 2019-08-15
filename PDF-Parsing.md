@@ -56,13 +56,9 @@ Completed applications are filled out via web forms on jobs.gc.ca, and are trans
 
 ## Cleaning the dataframes
 
-The dataframes extracted by Tabula  are cleaned before any processing can occur. Each table's data is first converted into strings and any newlines stored as special characters by the redactor are converted back into newlines. N/A filled columns and rows are removed and the number of applicants in the batch of applications are counted. As every applicant is processed, the loading bar indicating total progress is updated.
+The dataframes must be cleaned of bad data before any processing can occur. Each table's data is converted into strings. Empty columns and rows are removed and the number of applicants in the batch of applications are counted. As every applicant is processed, the Celery task is updated so the loading bar progresses in real time.
 
-## Merging Split Data
-
-Any split dataframes are merged based of common structuring rules observed in government application forms. 
-
-## The Data Extraction Cycle
+## The data extraction cycle
 
 For every dataframe, a general check if the dataframe contains values and is not None is made. If passed, multiple checks are performed checking to see if the Dataframe is:
 * A question or an answer dataframe
