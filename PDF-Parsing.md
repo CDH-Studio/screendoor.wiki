@@ -60,16 +60,13 @@ The dataframes must be cleaned of bad data before any processing can occur. Each
 
 ## The data extraction cycle
 
-For every dataframe, a general check if the dataframe contains values and is not None is made. If passed, multiple checks are performed checking to see if the Dataframe is:
-* A question or an answer dataframe
-* An education dataframe
-* A stream dataframe
-* If the dataframe contains a classification
+If a dataframe is found to contain values, multiple checks are performed checking to see if the dataframe is:
+* A question or an answer
+* An education credential
+* A stream to which the applicant is applying
+* A classification the applicant holds
 * If the dataframe contains any single_line values Ex. Primary Language
 
-Depending on the check, the subsequent data is extracted and inserted into it's corresponding model. For example, an answer's data would be inserted into a FormAnswer model.
+Depending on the result, the data is extracted and inserted into its corresponding database table. For example, an answer's data would be inserted into the FormAnswer table using Django's ORM.
 
-## Applicant ID Generation and Model Saving
-
-Once all of the data has been extracted, every generated model such as FormQuestions and FormAnswers are concatenated into a list. Every item in the list is saved and set to the parent applicant being processed at the time.
-
+Once all of the data has been extracted, table entries are concatenated into a list. Every item in the list is saved and associated with a "parent applicant", the entry in the Applicant table corresponding to those entries. Since no personal information is processed, a randomized Applicant ID is assigned to each applicant row. 
