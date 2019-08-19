@@ -33,7 +33,6 @@ The `master-dev` branch has SonarQube integrated into its build pipeline. To run
 - `screendoor_app/**`
 - `static/js/es6/**`
 - `static/css/style.css`
-11. For test coverage, go to General Settings->Python and set Path to coverage report(s) to `*coverage-*.xml`
-- `coverage.xml`
+11. For test coverage, go to General Settings->Python and set Path to coverage report(s) to `**coverage*.xml`
 9. Re-run `docker-compose up`.
 10. After sonar-scanner is complete, visit localhost:9000 to verify success.
