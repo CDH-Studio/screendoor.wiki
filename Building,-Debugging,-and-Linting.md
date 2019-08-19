@@ -29,11 +29,11 @@ The `master-dev` branch has SonarQube integrated into its build pipeline. To run
 8. Take the generated token and edit docker-compose.yml to replace the value after -Dsonar.login=
 9. Configure SonarQube by clicking on the project, then "administration," and "Analysis Scope."
 10. Use the following Source File Inclusions:
-- */screendoor/**
-- */screendoor_app/**
-- */static/js/es6/**
-- */static/css/style.css
+- `*/screendoor/**`
+- `*/screendoor_app/**`
+- `*/static/js/es6/**`
+- `*/static/css/style.css`
 11. Use the following settings for Test File Inclusions:
-- coverage.xml
+- `coverage.xml`
 9. Re-run `docker-compose up`.
 10. After sonar-scanner is complete, visit localhost:9000 to verify success.
