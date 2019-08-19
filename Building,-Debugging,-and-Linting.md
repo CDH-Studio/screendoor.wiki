@@ -17,9 +17,9 @@ the code.
 
 # Linting code through SonarQube
 
-The `screendoor-dev` branch has SonarQube integrated into its build pipeline. To run code review and analysis:
+The `master-dev` branch has SonarQube integrated into its build pipeline. To run code review and analysis:
 
-1. Switch to branch `screendoor-dev`.
+1. Switch to branch `master-dev`.
 2. Run `docker-compose build`.
 3. Download the latest Linux build of `sonar-scanner` from [here](https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/).
 4. Extract the contents of the `sonar-scanner` zip into a `sonar-scanner` folder in the project root.
