@@ -24,4 +24,16 @@ The `master-dev` branch has SonarQube integrated into its build pipeline. To run
 3. Download the latest Linux build of `sonar-scanner` from [here](https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/).
 4. Extract the contents of the `sonar-scanner` zip into a `sonar-scanner` folder in the project root.
 5. Start ScreenDoor with `docker-compose up`.
-6. After SonarQube has started and `sonar-scanner` is complete, view results at localhost:9000.
+6. Open SonarQube at localhost:9000. Log in with username and password "admin".
+7. Start a new project, with name and key screendoor.
+8. Take the generated token and edit docker-compose.yml to replace the value after -Dsonar.login=
+9. Configure SonarQube by clicking on the project, then "administration," and "Analysis Scope."
+10. Use the following Source File Inclusions:
+- */screendoor/**
+- */screendoor_app/**
+- */static/js/es6/**
+- */static/css/style.css
+11. Use the following settings for Test File Inclusions:
+- coverage.xml
+9. Re-run `docker-compose up`.
+10. After sonar-scanner is complete, visit localhost:9000 to verify success.
