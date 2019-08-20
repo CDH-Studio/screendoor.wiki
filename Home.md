@@ -4,7 +4,7 @@ ScreenDoor is open-source software for use by hiring managers in the Government 
 
 ### Technical Documentation
 * [Reflections on technology choices](https://github.com/CDH-Studio/screendoor/wiki/Reflections-on-technology-choices)
-* [Technology and Project Structure](https://github.com/CDH-Studio/screendoor/wiki/Technology-and-project-structure)
+* [Technology and project structure](https://github.com/CDH-Studio/screendoor/wiki/Technology-and-project-structure)
 * [Building, debugging, and linting](https://github.com/CDH-Studio/screendoor/wiki/Building,-debugging,-and-linting)
 * [Natural Language Processing (NLP)](https://github.com/CDH-Studio/screendoor/wiki/Natural-Language-Processing-(NLP))
 * [PDF Parsing](https://github.com/CDH-Studio/screendoor/wiki/PDF-parsing)
